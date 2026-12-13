@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UtsavAura_Wish Maker</title>
+  <meta name="description" content="UtsavAura: create beautiful festival and occasion greeting cards, custom photo wishes, and Rashi insights in English, Hindi and Nepali." />
+  <meta name="theme-color" content="#0f1226" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script src="translations.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#generator-section" data-i18n="skip_to_content">Skip to content</a>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="UtsavAura">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" focusable="false">
+            <defs>
+              <linearGradient id="emblemGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="var(--accent, #ffb703)" />
+                <stop offset="1" stop-color="var(--accent-2, #fb5607)" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="22" fill="url(#emblemGrad)" opacity="0.18" />
+            <path d="M24 5l3.6 10.2L38 12l-3.2 10.4L44 26l-10.2 3.6L36 40l-10.4-3.2L24 44l-3.6-10.2L10 36l3.2-10.4L4 22l10.2-3.6L12 8l10.4 3.2z" fill="url(#emblemGrad)" />
+            <circle cx="24" cy="24" r="6" fill="#fff" opacity="0.92" />
+          </svg>
+        </span>
+        <span class="brand-name">UtsavAura</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a class="nav-link" href="#generator-section" data-i18n="nav_create">Create</a>
+        <a class="nav-link" href="#result-section" data-nav-tab="card" data-i18n="nav_cards">Cards</a>
+        <a class="nav-link" href="#result-section" data-nav-tab="rashi" data-i18n="nav_rashi">Rashi</a>
+        <a class="nav-link" href="#result-section" data-nav-tab="daily" data-i18n="nav_daily">Today</a>
+      </nav>
+      <button type="button" id="open-settings-btn" class="btn btn-settings" aria-haspopup="dialog" aria-controls="settings-modal">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.8a.5.5 0 0 0 .1.6l2 1.6a7.7 7.7 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3a.5.5 0 0 0 .6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5a.5.5 0 0 0 .5.4h3.8a.5.5 0 0 0 .5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1a.5.5 0 0 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" />
+        </svg>
+        <span data-i18n="settings">Settings</span>
+      </button>
+    </div>
+  </header>
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div id="settings-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal-backdrop" data-close-settings></div>
+    <div class="modal-panel" role="document">
+      <div class="modal-head">
+        <h2 id="settings-title" data-i18n="settings_title">Settings</h2>
+        <button type="button" id="close-settings-btn" class="icon-btn" data-close-settings aria-label="Close settings" data-i18n-aria-label="close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.3 5.7a1 1 0 0 0-1.4 0L12 10.6 7.1 5.7a1 1 0 0 0-1.4 1.4L10.6 12l-4.9 4.9a1 1 0 1 0 1.4 1.4L12 13.4l4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 12l4.9-4.9a1 1 0 0 0 0-1.4z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!--  Language -->
+        <section class="settings-section" aria-labelledby="lang-heading">
+          <h3 id="lang-heading" data-i18n="settings_language">Language</h3>
+          <p class="settings-hint" data-i18n="settings_language_hint">Select the Language for the whole site.</p>
+          <div class="chip-row" role="group" aria-label="Language">
+            <button type="button" class="chip lang-btn" data-lang="en" lang="en">English</button>
+            <button type="button" class="chip lang-btn" data-lang="hi" lang="hi">हिन्दी</button>
+            <button type="button" class="chip lang-btn" data-lang="ne" lang="ne">नेपाली</button>
+          </div>
+        </section>
+        <!-- Theme -->
+        <section class="settings-section" aria-labelledby="theme-heading">
+          <h3 id="theme-heading" data-i18n="settings_theme">Theme</h3>
+          <p class="settings-hint" data-i18n="settings_theme_hint">Select a Theme.</p>
+          <div class="theme-grid" role="group" aria-label="Theme">
+            <button type="button" class="theme-btn" data-theme="midnight">
+              <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+              <span data-i18n="theme_midnight">Midnight</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="daylight">
+              <span class="theme-swatch swatch-daylight" aria-hidden="true"></span>
+              <span data-i18n="theme_daylight">Daylight</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="warm">
+              <span class="theme-swatch swatch-warm" aria-hidden="true"></span>
+              <span data-i18n="theme_warm">Warm</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme="festive">
+              <span class="theme-swatch swatch-festive" aria-hidden="true"></span>
+              <span data-i18n="theme_festive">Festive</span>
+            </button>
+          </div>
+        </section>
+        <!--  Developer Info -->
+        <section class="settings-section" id="developer-info" aria-labelledby="dev-heading">
+          <h3 id="dev-heading" data-i18n="settings_developer">Developer Info</h3>
+          <dl class="dev-list">
+            <div class="dev-row">
+              <dt data-i18n="dev_name_label">Developer Name</dt>
+              <dd id="dev-name">Mr.Himanshu Pathak</dd>
+            </div>
+            <div class="dev-row">
+              <dt data-i18n="dev_role_label">Role</dt>
+              <dd id="dev-role" data-i18n="dev_role_value">Frontend &amp; Web Developer</dd>
+            </div>
+            <div class="dev-row">
+              <dt data-i18n="dev_email_label">Email</dt>
+              <dd><a id="dev-email" href="mailto:himanshupathak2077@gmail.com">himanshupathak2077@gmail.com</a></dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close-settings data-i18n="done">Done</button>
+      </div>
+    </div>
+  </div>
+  <main id="top">
+    <!-- ================= GENERATOR ================= -->
+    <section id="generator-section" class="generator-section" aria-labelledby="hero-title">
+      <div class="container generator-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow" data-i18n="hero_eyebrow">Cards · Photo wishes · Rashi</p>
+          <h1 id="hero-title" data-i18n="hero_title_new_year">Welcome the new year with a heartfelt wish</h1>
+          <p id="hero-subtitle" class="hero-subtitle" data-i18n="hero_subtitle_new_year">Warm New Year wishes, ready to share with the people who matter most.</p>
+          <ul class="hero-points">
+            <li data-i18n="hero_point_1">List of occasion you can choose here.</li>
+            <li data-i18n="hero_point_2">You can Wishes in English, हिन्दी and नेपाली.</li>
+            <li data-i18n="hero_point_3">Write your own wishes/messages on your photo</li>
+            <li data-i18n="hero_point_4">Download or share in one tap</li>
+            <li data-i18n="hero_point_5">Name-based Rashi insights, no birth date needed</li>
+            <li data-i18n="hero_point_6">Rashifal is for reflection and a little fun. Please do not take big decisions on it alone.</li>
+          </ul>
+        </div>
+        <form id="wish-form" class="panel form-panel" novalidate autocomplete="off">
+          <h2 class="panel-title" data-i18n="form_title">Create your wish</h2>
+          <div class="field">
+            <label for="occasion-select" data-i18n="label_occasion">Occasion</label>
+            <select id="occasion-select" name="occasion">
+              <option value="option" data-i18n="occasion">Select an Occasion</option>
+              <option value="new_year" data-i18n="occasion_new_year">1.New Year</option>
+              <option value="birthday" data-i18n="occasion_birthday">2.Birthday</option>
+              <option value="anniversary" data-i18n="occasion_anniversary">3.Anniversary</option>
+              <option value="best_friend_day" data-i18n="occasion_best_friend_day">4.Best Friend Day</option>
+              <option value="diwali" data-i18n="occasion_diwali">5.Diwali</option>
+              <option value="chhath" data-i18n="occasion_chhath">6.Chhath</option>
+              <option value="bhai_dooj" data-i18n="occasion_bhai_dooj">Bhai Dooj</option>
+              <option value="raksha_bandhan" data-i18n="occasion_raksha_bandhan">7.Raksha Bandhan</option>
+              <option value="holi" data-i18n="occasion_holi">8.Holi</option>
+              <option value="navratri" data-i18n="occasion_navratri">9.Navratri</option>
+              <option value="janmashtami" data-i18n="occasion_janmashtami">10.Janmashtami</option>
+              <option value="ganesh_chaturthi" data-i18n="occasion_ganesh_chaturthi">11.Ganesh Chaturthi</option>
+              <option value="makar_sankranti" data-i18n="occasion_makar_sankranti">12.Makar Sankranti</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="user-name" data-i18n="label_name">Recipient Name</label>
+            <input type="text" id="user-name" name="name" maxlength="40" required placeholder="Ex:-Alexa" data-i18n-placeholder="placeholder_name" />
+            <p class="field-error" id="name-error" role="alert" hidden data-i18n="error_name">Please enter a name to continue.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="target-year" data-i18n="label_year">Year</label>
+              <input type="text" id="target-year" name="year" maxlength="40" placeholder="Ex:-2027" />
+            </div>
+            <div class="field">
+              <label for="tone-select" data-i18n="label_tone">Wish tone</label>
+              <select id="tone-select" name="tone">
+                <option value="option" data-i18n="option">Choose an Option</option>
+                <option value="heartfelt" data-i18n="tone_heartfelt">1.Heartfelt</option>
+                <option value="joyful" data-i18n="tone_joyful">2.Joyful</option>
+                <option value="blessed" data-i18n="tone_blessed">3.Blessed</option>
+                <option value="poetic" data-i18n="tone_poetic">4.Poetic</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="fieldset">
+            <legend data-i18n="rashi_section_title">Your Rashi</legend>
+            <div class="field-row rashi-row">
+              <div class="field">
+                <span class="field-label" data-i18n="rashi_detected_label">Detected from Name</span>
+                <div id="detected-rashi-badge" class="rashi-badge" aria-live="polite" data-i18n="rashi_waiting">Type a name to detect</div>
+              </div>
+              <div class="field">
+                <label for="rashi-select" data-i18n="rashi_override_label">Choose your Rashi</label>
+                <select id="rashi-select" name="rashi">
+                  <option value="" data-i18n="rashi_auto">Choose an option</option>
+                  <option value="mesh" data-i18n="rashi_mesh">1.Mesh (Aries)</option>
+                  <option value="vrishabh" data-i18n="rashi_vrishabh">2.Vrishabh (Taurus)</option>
+                  <option value="mithun" data-i18n="rashi_mithun">3.Mithun (Gemini)</option>
+                  <option value="kark" data-i18n="rashi_kark">4.Kark (Cancer)</option>
+                  <option value="singh" data-i18n="rashi_singh">5.Singh (Leo)</option>
+                  <option value="kanya" data-i18n="rashi_kanya">6.Kanya (Virgo)</option>
+                  <option value="tula" data-i18n="rashi_tula">7.Tula (Libra)</option>
+                  <option value="vrishchik" data-i18n="rashi_vrishchik">8.Vrishchik (Scorpio)</option>
+                  <option value="dhanu" data-i18n="rashi_dhanu">9.Dhanu (Sagittarius)</option>
+                  <option value="makar" data-i18n="rashi_makar">10.Makar (Capricorn)</option>
+                  <option value="kumbh" data-i18n="rashi_kumbh">11.Kumbh (Aquarius)</option>
+                  <option value="meen" data-i18n="rashi_meen">12.Meen (Pisces)</option>
+                </select>
+              </div>
+            </div>
+            <p class="settings-hint" data-i18n="rashi_hint">Note:- We match the first sound of the name with the traditional rashi letters.</p>
+          </fieldset>
+          <fieldset class="fieldset">
+            <legend data-i18n="photo_section_title">Add a photo</legend>
+            <div class="field">
+              <label for="photo-upload" data-i18n="label_photo">Upload a photo</label>
+              <input type="file" id="photo-upload" name="photo" accept="image/*" />
+              <div id="photo-preview-wrap" class="photo-preview-wrap" hidden>
+              <div class="photo-preview-left">
+              <div class="photo-thumb" data-frame="gold">
+              <img id="photo-preview" alt="Selected photo preview" data-i18n-alt="photo preview alt" />
+              </div>
+              <p class="photo-preview-label" data-i18n="photo preview label">Preview of your chosen photo</p>
+              </div>
+              <button type="button" id="remove-photo-btn" class="btn btn-ghost btn-sm" data-i18n="remove photo">
+             Remove photo
+              </button>
+            </div>
+
+            </div>
+            <div class="field">
+              <label for="photo-custom-text" data-i18n="label_photo_text">Message on the photo</label>
+              <input type="text" id="photo-custom-text" name="photoText" maxlength="90" placeholder="Happy Diwali, Maa!" data-i18n-placeholder="placeholder_photo_text" />
+              <p class="settings-hint" data-i18n="photo_text_hint">Write your own wish or message — it will be placed on your photo.</p>
+            </div>
+          </fieldset>
+          <button type="submit" id="generate-btn" class="btn btn-primary btn-block">
+            <span data-i18n="generate">Create my wish</span>
+          </button>
+        </form>
+      </div>
+    </section>
+    <!-- ================= RESULT & STUDIO ================= -->
+    <section id="result-section" class="result-section" aria-labelledby="result-heading" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="result-heading" data-i18n="result_title">Your studio</h2>
+          <p class="section-sub" data-i18n="result_subtitle">Pick a design, preview, and download.</p>
+        </div>
+        <div class="style-picker" role="group" aria-label="Card style" data-i18n-aria-label="card_style_label">
+          <span class="style-picker-label" data-i18n="card_style_label">Card style</span>
+          <div class="chip-row">
+            <button type="button" class="chip style-btn is-active" data-card-style="royal" data-i18n="style_royal">Royal</button>
+            <button type="button" class="chip style-btn" data-card-style="editorial" data-i18n="style_editorial">Editorial</button>
+            <button type="button" class="chip style-btn" data-card-style="pastel" data-i18n="style_pastel">Pastel</button>
+            <button type="button" class="chip style-btn" data-card-style="midnight" data-i18n="style_midnight">Midnight</button>
+            <button type="button" class="chip style-btn" data-card-style="vibrant" data-i18n="style_vibrant">Vibrant</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Result tabs">
+          <button type="button" class="tab is-active" role="tab" id="tab-card" aria-selected="true" aria-controls="panel-card" data-tab="card" data-i18n="tab_card">Wish Card</button>
+          <button type="button" class="tab" role="tab" id="tab-rashi" aria-selected="false" aria-controls="panel-rashi" data-tab="rashi" data-i18n="tab_rashi">Rashi</button>
+          <button type="button" class="tab" role="tab" id="tab-daily" aria-selected="false" aria-controls="panel-daily" data-tab="daily" data-i18n="tab_daily">Today</button>
+        </div>
+        <!-- Card tab -->
+        <div class="tab-panel is-active" role="tabpanel" id="panel-card" aria-labelledby="tab-card" data-panel="card">
+          <div class="studio-grid">
+            <article id="wish-card" class="wish-card" data-card-style="royal" aria-live="polite">
+              <div class="wish-card-deco" aria-hidden="true"></div>
+              <p class="wish-occasion" id="wish-occasion"></p>
+              <h3 class="wish-name" id="wish-name"></h3>
+              <p class="wish-message" id="wish-message"></p>
+              <p class="wish-blessing" id="wish-blessing"></p>
+              <p class="wish-from" id="wish-from"></p>
+              <p class="wish-brand" aria-hidden="true">UtsavAura</p>
+            </article>
+            <div class="photo-wish-block">
+              <h3 class="block-title" data-i18n="photo_canvas_title">Photo wish</h3>
+              <div class="photo-controls">
+                <span class="photo-controls-label" id="frame-label" data-i18n="frame_style_label">Frame style</span>
+                <div class="frame-grid" role="group" aria-labelledby="frame-label">
+                  <button type="button" class="frame-btn" data-frame="gold" aria-pressed="true">
+                    <span class="frame-swatch" aria-hidden="true"></span>
+                    <span data-i18n="frame_gold">Classic Gold</span>
+                  </button>
+                  <button type="button" class="frame-btn" data-frame="festive" aria-pressed="false">
+                    <span class="frame-swatch" aria-hidden="true"></span>
+                    <span data-i18n="frame_festive">Festive Glow</span>
+                  </button>
+                  <button type="button" class="frame-btn" data-frame="polaroid" aria-pressed="false">
+                    <span class="frame-swatch" aria-hidden="true"></span>
+                    <span data-i18n="frame_polaroid">Polaroid Studio</span>
+                  </button>
+                  <button type="button" class="frame-btn" data-frame="minimal" aria-pressed="false">
+                    <span class="frame-swatch" aria-hidden="true"></span>
+                    <span data-i18n="frame_minimal">Minimalist Luxe</span>
+                  </button>
+                </div>
+                <div class="photo-select-row">
+                  <div class="photo-select">
+                    <label for="text-style-select" data-i18n="text_style_label">Text style</label>
+                    <select id="text-style-select">
+                      <option value="serif" data-i18n="textstyle_serif">Elegant Serif</option>
+                      <option value="modern" data-i18n="textstyle_modern">Bold Modern</option>
+                      <option value="badge" data-i18n="textstyle_badge">Soft Badge</option>
+                    </select>
+                  </div>
+                  <div class="photo-select">
+                    <label for="text-position-select" data-i18n="text_position_label">Text position</label>
+                    <select id="text-position-select">
+                      <option value="bottom" data-i18n="textpos_bottom">Bottom Overlay</option>
+                      <option value="top" data-i18n="textpos_top">Top Banner</option>
+                      <option value="center" data-i18n="textpos_center">Centered Caption</option>
+                    </select>
+                  </div>
+                </div>
+                <label class="photo-toggle">
+                  <input type="checkbox" id="ornament-toggle" checked />
+                  <span data-i18n="corner_ornaments">Corner ornaments</span>
+                </label>
+              </div>
+              <div class="canvas-wrap">
+                <canvas id="photo-canvas" width="1080" height="1080" aria-label="Custom photo wish preview" role="img"></canvas>
+                <p id="photo-empty-note" class="settings-hint" data-i18n="photo_empty_note">Upload a photo and add your text to see your photo wish here. A beautiful background is used if no photo is added.</p>
+              </div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button type="button" id="download-card-btn" class="btn btn-primary" data-i18n="download_card">Download Card (PNG)</button>
+            <button type="button" id="download-photo-btn" class="btn btn-secondary" data-i18n="download_photo">Download Photo Card (PNG)</button>
+            <button type="button" id="copy-link-btn" class="btn btn-ghost" data-i18n="copy_link">Copy Link</button>
+          </div>
+          <p id="action-status" class="status-text" role="status" aria-live="polite"></p>
+        </div>
+        <!-- Rashi tab -->
+        <div class="tab-panel" role="tabpanel" id="panel-rashi" aria-labelledby="tab-rashi" data-panel="rashi" hidden>
+          <div class="panel rashi-panel">
+            <header class="rashi-head">
+              <div class="rashi-symbol" id="rashi-symbol" aria-hidden="true">✦</div>
+              <div>
+                <p class="eyebrow" data-i18n="rashi_for_name">Rashi for this name</p>
+                <h3 id="rashi-title" class="rashi-title"></h3>
+                <p id="rashi-meta" class="rashi-meta"></p>
+              </div>
+            </header>
+            <p id="rashi-summary" class="rashi-summary"></p>
+            <h4 class="block-title" id="rashi-outlook-title" data-i18n="rashi_outlook_title">Yearly outlook</h4>
+            <div class="outlook-grid">
+              <article class="outlook-card">
+                <h5 data-i18n="outlook_career">Career</h5>
+                <p id="rashi-career"></p>
+              </article>
+              <article class="outlook-card">
+                <h5 data-i18n="outlook_relationships">Relationships</h5>
+                <p id="rashi-relationships"></p>
+              </article>
+              <article class="outlook-card">
+                <h5 data-i18n="outlook_mindset">Mindset &amp; Health</h5>
+                <p id="rashi-mindset"></p>
+              </article>
+            </div>
+            <div class="reference-box">
+              <h4 class="block-title" data-i18n="rashi_refs_title">Trusted Rashi references</h4>
+              <p class="settings-hint" data-i18n="rashi_refs_hint">For detailed, personalised charts and panchang, visit these portals.</p>
+              <div class="chip-row">
+                <a class="btn btn-secondary" href="https://www.drikpanchang.com/" target="_blank" rel="noopener noreferrer" data-i18n="ref_drik">Drik Panchang</a>
+                <a class="btn btn-secondary" href="https://www.astrosage.com/" target="_blank" rel="noopener noreferrer" data-i18n="ref_astrosage">AstroSage</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Daily tab -->
+        <div class="tab-panel" role="tabpanel" id="panel-daily" aria-labelledby="tab-daily" data-panel="daily" hidden>
+          <div class="panel daily-panel">
+            <p class="eyebrow" data-i18n="daily_eyebrow">Today's Rashi vibe</p>
+            <h3 id="daily-date" class="rashi-title"></h3>
+            <p id="daily-rashi-name" class="rashi-meta"></p>
+            <div class="outlook-grid">
+              <article class="outlook-card">
+                <h5 data-i18n="daily_energy">Today's energy</h5>
+                <p id="daily-energy"></p>
+              </article>
+              <article class="outlook-card">
+                <h5 data-i18n="daily_focus">Focus tip</h5>
+                <p id="daily-focus"></p>
+              </article>
+              <article class="outlook-card">
+                <h5 data-i18n="daily_color">Auspicious color</h5>
+                <p><span class="color-dot" id="daily-color-dot" aria-hidden="true"></span> <span id="daily-color"></span></p>
+              </article>
+              <article class="outlook-card">
+                <h5 data-i18n="daily_number">Lucky number</h5>
+                <p id="daily-number"></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-made">
+        <span data-i18n="footer_made_prefix">Made with</span>
+        <span class="heart" role="img" aria-label="love" data-i18n-aria-label="footer_love">❤️</span>
+        <span data-i18n="footer_made_by">by</span>
+        <strong>Himanshu Pathak</strong>
+      </p>
+      <p class="footer-copy"><span data-i18n="footer_copyright">© 2027 All Rights Reserved</span></p>
+    </div>
+  </footer>
+</body>
+</html>
